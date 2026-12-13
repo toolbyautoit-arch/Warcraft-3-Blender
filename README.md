@@ -1,8 +1,15 @@
 # BlenderMDX · Warcraft III → Blender 4.2+ → GLB
 
+> [!WARNING]
+> **Mã nguồn chưa đầy đủ. Vui lòng chưa cài đặt tiện ích này.**
+>
+> **The source code is incomplete. Do not install this add-on yet.**
+
 ## Tiếng Việt
 
 Nhập mô hình `.mdx`/`.mdl`, ảnh `.blp` và hoạt ảnh. Xem trước hiệu ứng hạt PRE2 và xuất một tệp `.glb` chuẩn glTF 2.0 kèm siêu dữ liệu `wc3_*`.
+
+Tiện ích cần **Pillow** để giải mã ảnh `.blp`. Tiện ích chỉ chuyển **View Transform** sang **Standard** khi bạn bật tùy chọn này.
 
 1. **Đóng gói:** Từ thư mục gốc dự án, chạy `python tools/build_release.py` để tạo `dist/io_scene_warcraft_3.zip`.
 2. **Cài đặt:** Trong Blender, mở **Edit → Preferences → Add-ons → Install from Disk**, chọn tệp ZIP vừa tạo và bật tiện ích.
@@ -14,6 +21,8 @@ Nhập mô hình `.mdx`/`.mdl`, ảnh `.blp` và hoạt ảnh. Xem trước hi�
 ## English
 
 Import `.mdx`/`.mdl` models, `.blp` textures and animations. Preview PRE2 particles and export a single glTF 2.0 `.glb` with `wc3_*` metadata.
+
+The add-on requires **Pillow** to decode `.blp` textures. It switches **View Transform** to **Standard** only if you opt in.
 
 1. **Build:** Run `python tools/build_release.py` from the project root to create `dist/io_scene_warcraft_3.zip`.
 2. **Install:** In Blender, open **Edit → Preferences → Add-ons → Install from Disk**, select the generated ZIP and enable the add-on.
