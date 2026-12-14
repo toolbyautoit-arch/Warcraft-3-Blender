@@ -79,6 +79,23 @@ def _new_material(emitter, image, index):
         if link.from_node == obj_info:
             links.new(vertex.outputs['Alpha' if link.from_socket.name == 'Alpha' else 'Color'], link.to_socket)
     nodes.remove(obj_info)
+    if emitter.filter_mode == 1:
+        # Discard faint additive fragments without binarizing surviving alpha.
+        strength = next(n for n in nodes if n.type == 'EMISSION').inputs['Strength']
+        alpha = strength.links[0].from_socket
+        discard = nodes.new('ShaderNodeMath')
+        discard.operation = 'LESS_THAN'
+        discard.inputs[1].default_value = 4.0 / 255.0
+        links.new(alpha, discard.inputs[0])
+        visible = nodes.new('ShaderNodeMath')
+        visible.operation = 'SUBTRACT'
+        visible.inputs[0].default_value = 1.0
+        links.new(discard.outputs[0], visible.inputs[1])
+        gated = nodes.new('ShaderNodeMath')
+        gated.operation = 'MULTIPLY'
+        links.new(alpha, gated.inputs[0])
+        links.new(visible.outputs[0], gated.inputs[1])
+        links.new(gated.outputs[0], strength)
     mat['wc3_particle_filter_mode'] = int(emitter.filter_mode)
     if emitter.filter_mode in (0, 1):
         mat.surface_render_method = 'BLENDED'
